@@ -88,6 +88,4 @@
 .contact-card:hover .contact-icon{transform:scale(1.12) rotate(0deg)}
 .contact-icon{transform:none}
 
-.powered-logo,.chat-powered img{filter:brightness(.42) saturate(1.15)}
 
-img[src*="powered-by-obis"]{filter:brightness(.42) saturate(1.15)}

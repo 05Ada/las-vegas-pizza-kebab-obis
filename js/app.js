@@ -43,7 +43,7 @@ function chrome(){
     <div class="header-actions"><a class="phone-link" href="${SHOP.phoneHref}">${icon('phone',16)} ${SHOP.phone}</a>
     <a class="order-link" href="ordina.html">${icon('bag',16)} Ordina <span class="cart-count" data-cart-count style="display:none"></span></a></div>
   </div></header>`);
-  document.body.insertAdjacentHTML('beforeend',`<footer class="site-powered"><img class="powered-logo" src="immagini/powered-by-obis.png" alt="powered by OBIS"></footer>`+`
+  document.body.insertAdjacentHTML('beforeend',`<footer class="site-powered"><img class="powered-logo" src="immagini/powered-by-obis.png?v=20261221e" alt="powered by OBIS"></footer>`+`
   <nav class="mobile-nav" aria-label="Navigazione mobile">
     <a data-nav="home" href="index.html">${icon('home',20)}Home</a>
     <a data-nav="menu" href="menu.html">${icon('utensils',20)}Menu</a>
@@ -55,7 +55,7 @@ function chrome(){
   <section class="chat-panel" id="obisChat" aria-label="Chatbot Las Vegas">
     <header class="chat-head"><h2>Chatbot</h2><p>Menu, allergeni, orari e consigli</p></header>
     <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
-    <form class="chat-form" id="chatForm"><label class="sr-only" for="chatInput">Scrivi un messaggio</label><input id="chatInput" maxlength="500" placeholder="Scrivi qui…"><button type="submit" aria-label="Invia">${icon('send',16)}</button></form><img class="powered-logo chat-powered" src="immagini/powered-by-obis.png" alt="powered by OBIS">
+    <form class="chat-form" id="chatForm"><label class="sr-only" for="chatInput">Scrivi un messaggio</label><input id="chatInput" maxlength="500" placeholder="Scrivi qui…"><button type="submit" aria-label="Invia">${icon('send',16)}</button></form><img class="powered-logo chat-powered" src="immagini/powered-by-obis.png?v=20261221e" alt="powered by OBIS">
   </section>`);
   renderChrome(); initChat(); const bt=document.getElementById('globalBackTop'); const btToggle=()=>bt.classList.toggle('show',scrollY>500); addEventListener('scroll',btToggle,{passive:true}); btToggle(); bt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 }
