@@ -1,0 +1,68 @@
+name: Update site
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace site contents from ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          zip_file="$(ls -1 *.zip | head -n 1)"
+          echo "ZIP: $zip_file"
+          unzip -l "$zip_file" | tail -n 5
+          rm -rf /tmp/site-extract
+          mkdir -p /tmp/site-extract
+          unzip -q "$zip_file" -d /tmp/site-extract
+          rm -rf /tmp/site-extract/__MACOSX
+          find /tmp/site-extract -name '.DS_Store' -delete
+          src=/tmp/site-extract
+          if [ ! -f "$src/index.html" ]; then
+            count="$(find "$src" -mindepth 1 -maxdepth 1 | wc -l)"
+            if [ "$count" -eq 1 ]; then
+              only="$(find "$src" -mindepth 1 -maxdepth 1)"
+              if [ -d "$only" ] && [ -f "$only/index.html" ]; then src="$only"; fi
+            fi
+          fi
+          if [ ! -f "$src/index.html" ]; then
+            found="$(find "$src" -name index.html -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)"
+            if [ -n "$found" ]; then src="$(dirname "$found")"; fi
+          fi
+          echo "Source root: $src"
+          echo "Extracted files: $(find "$src" -type f | wc -l)"
+          find "$src" -maxdepth 3 | sort
+          test -f "$src/index.html"
+          rm -rf "$src/.git" "$src/__MACOSX"
+          if [ -f README.md ] && [ ! -f "$src/README.md" ]; then cp README.md /tmp/README.preserve; fi
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
+          cp -a "$src"/. .
+          rm -f netlify.toml "$zip_file"
+          if [ ! -f README.md ] && [ -f /tmp/README.preserve ]; then cp /tmp/README.preserve README.md; fi
+          touch .nojekyll
+          if [ -f LEGGIMI.txt ]; then sed -i 's/Netlify/GitHub Pages/g; s/netlify/GitHub Pages/g' LEGGIMI.txt; fi
+          perl -i -pe "s#((?:css|js|immagini)/[^\"'\s()]+?\.(?:css|js|jpe?g|png|webp|svg))(?!\?)#\$1?v=20261221d#g" *.html js/*.js css/*.css || true
+          perl -i -pe "s#(?<=[\"'])([A-Za-z0-9._-]+\.(?:jpe?g|png|webp))(?=[\"'])#\$1?v=20261221d#g" js/*.js || true
+          rm -f .github/workflows/update.yml
+          echo '--- Files count ---'
+          find . -path ./.git -prune -o -type f -print | wc -l
+          echo '--- Netlify mentions ---'
+          grep -RInI 'Netlify' --exclude-dir=.git . || true
+          echo '--- OBIS mentions ---'
+          grep -RInI 'OBIS' --exclude-dir=.git . | head -n 50 || true
+          echo '--- Torna su checks ---'
+          grep -RInI -E 'torna|back-to-top|backToTop|scrollTo|scroll-to-top' --exclude-dir=.git . | head -n 100 || true
+          echo '--- Rotate checks ---'
+          grep -RInI 'rotate' --exclude-dir=.git css js *.html | head -n 50 || true
+      - name: Commit updated site
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Update static site contents'
+          git push
