@@ -39,7 +39,7 @@ const MENU = [
   {
     id: 'pizze',
     label: 'Pizze',
-    image: 'immagini/cat-pizze.jpg?v=20261221d',
+    image: 'immagini/cat-pizze.jpg',
     groups: [
       { label: 'Menù' },
       { label: 'Pizze' },
@@ -136,7 +136,7 @@ const MENU = [
   {
     id: 'kebab',
     label: 'Kebab & Panini',
-    image: 'immagini/cat-kebab.jpg?v=20261221d',
+    image: 'immagini/cat-kebab.jpg',
     groups: [{ label: 'Kebab' }, { label: 'Falafel' }, { label: 'Panini' }, { label: 'Panuozzi' }, { label: 'Sfilatini' }],
     items: [
       ...rows('Kebab', [
@@ -160,7 +160,7 @@ const MENU = [
   {
     id: 'fritti',
     label: 'Fritti & Insalate',
-    image: 'immagini/cat-fritti.jpg?v=20261221d',
+    image: 'immagini/cat-fritti.jpg',
     groups: [{ label: 'Fritti' }, { label: 'Antipasti' }, { label: 'Insalate' }, { label: 'Dolci' }],
     items: [
       ...rows('Fritti', [
@@ -180,7 +180,7 @@ const MENU = [
   {
     id: 'bevande',
     label: 'Bevande',
-    image: 'immagini/cat-bevande.jpg?v=20261221d',
+    image: 'immagini/cat-bevande.jpg',
     groups: [{ label: 'Bibite' }, { label: 'Birre', note: 'Vendita vietata ai minori di 18 anni' }, { label: 'Vini', note: 'Vendita vietata ai minori di 18 anni' }],
     items: [
       ...rows('Bibite', [
@@ -262,14 +262,14 @@ const PIZZA_IMAGES = {
   'Farcita Famigliare': 'https://just-eat-prod-eu-res.cloudinary.com/image/upload/v1/it/dishes/268205/d07732ba3aa2555a9a54f66a792561cc',
   'Porcini Famigliare': 'https://just-eat-prod-eu-res.cloudinary.com/image/upload/v1/it/dishes/268205/dfe51938bf3318bff98cf739a7d5e8c4',
   'Verdure Famigliare': 'https://just-eat-prod-eu-res.cloudinary.com/image/upload/v1/it/dishes/268205/6d8e5d432f39db1e14aecc28ab4621e1',
-  'Saporita': 'immagini/pizza-saporita.jpg?v=20261221d',
-  'Speck': 'immagini/pizza-speck.jpg?v=20261221d',
-  'Primavera': 'immagini/pizza-primavera.jpg?v=20261221d',
-  'Chips': 'immagini/pizza-chips.jpg?v=20261221d',
-  'Sfiziosa': 'immagini/pizza-sfiziosa.jpg?v=20261221d',
-  'Italia': 'immagini/pizza-italia.jpg?v=20261221d',
-  'Angelina': 'immagini/pizza-angelina.jpg?v=20261221d',
-  'Capricciosa': 'immagini/pizza-capricciosa.jpg?v=20261221d',
+  'Saporita': 'immagini/pizza-saporita.jpg',
+  'Speck': 'immagini/pizza-speck.jpg',
+  'Primavera': 'immagini/pizza-primavera.jpg',
+  'Chips': 'immagini/pizza-chips.jpg',
+  'Sfiziosa': 'immagini/pizza-sfiziosa.jpg',
+  'Italia': 'immagini/pizza-italia.jpg',
+  'Angelina': 'immagini/pizza-angelina.jpg',
+  'Capricciosa': 'immagini/pizza-capricciosa.jpg',
   'Menù Margherita': 'https://just-eat-prod-eu-res.cloudinary.com/image/upload/v1/it/dishes/268205/51c0f929aeb0ef76ee1a296bcd596f8a',
 }
 
