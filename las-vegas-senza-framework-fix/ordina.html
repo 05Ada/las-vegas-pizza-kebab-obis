@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordina · Las Vegas</title>
+<meta name="description" content="Pizza e kebab d'asporto con consegna a domicilio. Ordina dal menu online su WhatsApp e chiedi a OBIS AI.">
+<meta name="theme-color" content="#1d1715">
+<link rel="icon" href="immagini/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="ordina">
+
+<main class="order-bg"><div class="order-grid">
+  <section class="order-copy"><h1 class="page-title page-title-big">Il tuo ordine</h1>
+    <p>Controlla, scegli ritiro o consegna e premi il bottone: si apre WhatsApp con l'ordine già scritto. Ti rispondiamo con l'orario di consegna.</p>
+    <div id="orderSummary"></div>
+  </section>
+  <form class="order-form" id="orderForm" novalidate>
+    <fieldset class="mode-row"><legend class="sr-only">Ritiro o consegna</legend>
+      <label data-mode-label="ritiro" class="active"><input type="radio" name="mode" value="ritiro" checked>ritiro</label>
+      <label data-mode-label="consegna"><input type="radio" name="mode" value="consegna">consegna</label>
+    </fieldset>
+    <label class="field">Nome<input name="name" autocomplete="name" maxlength="120" required></label>
+    <label class="field" id="addressField" style="display:none">Indirizzo e citofono<input name="address" autocomplete="street-address" maxlength="120"></label>
+    <label class="field">Orario preferito<input name="time" placeholder="es. 20:15" maxlength="120"></label>
+    <label class="field">Note<textarea name="notes" rows="2" maxlength="300" placeholder="es. kebab senza cipolla, salsa piccante a parte"></textarea></label>
+    <p class="form-error" id="orderError" role="alert"></p>
+    <button class="btn btn-primary" type="submit"><svg class="icon-svg icon-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Invia ordine su WhatsApp</button>
+    <p class="call-note">Preferisci chiamare? <a href="tel:+390293180189">02 9318 0189</a></p>
+  </form>
+</div></main>
+<script src="js/menu-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

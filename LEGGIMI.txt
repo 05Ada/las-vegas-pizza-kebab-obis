@@ -1,0 +1,43 @@
+LAS VEGAS - SENZA FRAMEWORK
+
+Questo progetto usa solo HTML, CSS e JavaScript vanilla.
+Niente React, niente Next.js, niente Tailwind, niente build.
+
+Struttura:
+- index.html = Home
+- menu.html = Menu completo
+- ordina.html = carrello e invio ordine su WhatsApp
+- contatti.html = orari e contatti
+- css/style.css = tutta la grafica responsive telefono e PC
+- js/menu-data.js = menu, prezzi, allergeni, orari/contatti e immagini pizze
+- js/app.js = header, navigazione mobile, Aperto adesso, menu, ricerca, carrello localStorage, torna su, ordine WhatsApp e OBIS AI locale
+- immagini/ = foto locali e logo powered by OBIS
+
+Come aprirlo in Visual Studio Code:
+1. Estrai lo ZIP.
+2. In VS Code: File > Apri cartella > las-vegas-senza-framework.
+3. Apri index.html.
+4. Per vederlo bene usa Live Server oppure nel terminale: python3 -m http.server 8000
+   Poi apri http://localhost:8000
+
+Note importanti:
+- Molte immagini delle pizze sono URL JustEat/Cloudinary ad alta qualita' dentro js/menu-data.js: serve internet per vederle.
+- Le immagini locali sono in immagini/.
+- OBIS AI in questa versione risponde in locale con regole semplici basate su menu-data.js: niente backend e niente chiave AI. Risponde su menu, prezzi, ingredienti, allergeni, orari, consegna e consigli base.
+- Aperto adesso/Chiuso adesso usa orari tutti i giorni 10:30-14:30 e 17:30-23:30, fuso Europe/Rome. In Home si vede solo Aperto adesso oppure Chiuso adesso.
+- Carrello salvato nel browser con localStorage.
+- Consegna: minimo 15 euro, costo 2 euro. Ordine inviato aprendo WhatsApp con testo gia' scritto.
+- Pagine separate, nessuna tessera fedelta'.
+- Font Anton e Inter caricati da Google Fonts; senza internet il browser usa font di sistema simili.
+
+Versione corretta (20 dicembre 2026):
+- Icone vere in stile Lucide come il sito originale, niente emoji.
+- Immagini locali alleggerite: lo ZIP passa da circa 17,6 MB a circa 1,2 MB e da telefono carica molto piu' veloce, a parita' di resa visiva.
+- Titoli e spaziature di Menu/Ordina/Contatti allineati al sito online, X per cancellare la ricerca nel menu, animazioni schede/banner come l'originale.
+- Favicon LV in immagini/favicon.svg (prima non c'era).
+
+
+AGGIORNAMENTO IA E ORDINA
+- OBIS AI risponde in locale dai dati in js/menu-data.js: menu, prezzi, ingredienti, allergeni, orari, ritiro/consegna e consigli. Non usa backend/framework.
+- Il carrello è salvato in localStorage (chiave las-vegas-cart) e resta cambiando pagina.
+- In Ordina puoi modificare le quantità con + e -, scegliere ritiro/consegna, validazione nome/orario/indirizzo/minimo consegna e pulsante WhatsApp di riserva se il browser blocca l'apertura automatica.

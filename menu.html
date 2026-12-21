@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu · Las Vegas</title>
+<meta name="description" content="Pizza e kebab d'asporto con consegna a domicilio. Ordina dal menu online su WhatsApp e usa il chatbot.">
+<meta name="theme-color" content="#1d1715">
+<link rel="icon" href="immagini/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="menu">
+
+<main class="page page-menu">
+  <div class="menu-top">
+    <div class="menu-intro"><h1 class="page-title">Il menu</h1><p>Oltre 50 pizze dal forno a legna, kebab, panini e fritti. Tocca "Aggiungi" e trovi tutto nel carrello.</p></div>
+    <label class="search"><span class="search-icon"><svg class="icon-svg icon-16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="sr-only">Cerca nel menu</span><input id="menuSearch" type="search" placeholder="Cerca: diavola, kebab, birra..."><button class="search-clear" id="searchClear" type="button" aria-label="Cancella ricerca" hidden><svg class="icon-svg icon-16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></label>
+  </div>
+  <div id="menuRoot"></div>
+  <button class="back-top" id="backTop" aria-label="Torna su"><svg class="icon-svg icon-20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+</main>
+<script src="js/menu-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
