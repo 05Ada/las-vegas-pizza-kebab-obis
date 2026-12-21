@@ -1,0 +1,36 @@
+name: Update site
+on: {push: {paths: ['.github/workflows/update.yml']}}
+permissions: {contents: write}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fL 'https://muse.ai/files/1396819840190570/1895845224946830/a4moj11ybnoxk1ro665ka0h6/las-vegas-senza-framework-funzionante.zip' -o /tmp/site.zip
+          mkdir /tmp/site && unzip -q /tmp/site.zip -d /tmp/site
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import glob, shutil
+          src = sorted(glob.glob('/tmp/site/**/powered-by-obis.png', recursive=True), key=len)[0]
+          for p in glob.glob('**/powered-by-obis.png', recursive=True):
+              shutil.copy(src, p)
+              im = Image.open(p).convert('RGBA')
+              px = im.load()
+              for y in range(im.height):
+                  for x in range(int(im.width*0.52)):
+                      r,g,b,a = px[x,y]
+                      if a and max(r,g,b)-min(r,g,b) < 35:
+                          px[x,y] = (70,70,70,min(255,max(a*3,200)))
+              im.save(p)
+              print(p)
+          PY
+          perl -i -pe 's/((?:href|src)="[^"]+\.(?:css|js))(?:\?[^"]*)?"/$1?v=20261221f"/g' *.html
+          perl -i -pe 's/(powered-by-obis\.png)(?:\?[^"\x27]*)?/$1?v=20261221f/g' *.html js/*.js
+          rm .github/workflows/update.yml
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Powered dark gray clean'
+          git push
