@@ -85,3 +85,5 @@
 .powered,.site-powered{text-align:center;font-size:10px;font-weight:600;letter-spacing:.04em;color:#777;background:transparent;padding:6px}.powered b,.site-powered b{font-weight:900;letter-spacing:.18em;color:#222}.site-powered{padding:18px 0 96px}@media(min-width:768px){.site-powered{padding-bottom:24px}}
 
 .powered-logo{display:block;width:190px;max-width:62vw;height:auto;margin:0 auto;background:transparent}.chat-powered{width:150px;margin:0 auto 10px}
+.contact-card:hover .contact-icon{transform:scale(1.12) rotate(0deg)}
+.contact-icon{transform:none}

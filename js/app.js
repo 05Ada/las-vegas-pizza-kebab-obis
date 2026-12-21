@@ -43,20 +43,21 @@ function chrome(){
     <div class="header-actions"><a class="phone-link" href="${SHOP.phoneHref}">${icon('phone',16)} ${SHOP.phone}</a>
     <a class="order-link" href="ordina.html">${icon('bag',16)} Ordina <span class="cart-count" data-cart-count style="display:none"></span></a></div>
   </div></header>`);
-  document.body.insertAdjacentHTML('beforeend',`<footer class="site-powered"><img class="powered-logo" src="immagini/powered-by-obis.png" alt="powered by OBIS"></footer>`+`
+  document.body.insertAdjacentHTML('beforeend',`<footer class="site-powered"><img class="powered-logo" src="immagini/powered-by-obis.png?v=20261221d" alt="powered by OBIS"></footer>`+`
   <nav class="mobile-nav" aria-label="Navigazione mobile">
     <a data-nav="home" href="index.html">${icon('home',20)}Home</a>
     <a data-nav="menu" href="menu.html">${icon('utensils',20)}Menu</a>
     <a data-nav="ordina" href="ordina.html">${icon('bag',20)}Ordina<span class="cart-count" data-cart-count style="display:none"></span></a>
     <a data-nav="contatti" href="contatti.html">${icon('clock',20)}Orari</a>
   </nav>
+  <button class="back-top" id="globalBackTop" aria-label="Torna su">↑</button>
   <button class="chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="obisChat">${icon('message',20)} Chatbot</button>
   <section class="chat-panel" id="obisChat" aria-label="Chatbot Las Vegas">
     <header class="chat-head"><h2>Chatbot</h2><p>Menu, allergeni, orari e consigli</p></header>
     <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
-    <form class="chat-form" id="chatForm"><label class="sr-only" for="chatInput">Scrivi un messaggio</label><input id="chatInput" maxlength="500" placeholder="Scrivi qui…"><button type="submit" aria-label="Invia">${icon('send',16)}</button></form><img class="powered-logo chat-powered" src="immagini/powered-by-obis.png" alt="powered by OBIS">
+    <form class="chat-form" id="chatForm"><label class="sr-only" for="chatInput">Scrivi un messaggio</label><input id="chatInput" maxlength="500" placeholder="Scrivi qui…"><button type="submit" aria-label="Invia">${icon('send',16)}</button></form><img class="powered-logo chat-powered" src="immagini/powered-by-obis.png?v=20261221d" alt="powered by OBIS">
   </section>`);
-  renderChrome(); initChat();
+  renderChrome(); initChat(); const bt=document.getElementById('globalBackTop'); const btToggle=()=>bt.classList.toggle('show',scrollY>500); addEventListener('scroll',btToggle,{passive:true}); btToggle(); bt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 }
 function romeMinutes(date=new Date()){
   const parts=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(date);
